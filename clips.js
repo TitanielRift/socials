@@ -21,7 +21,7 @@
     const found = [];
     let cursor = '';
     for (let i=0; i<24; i++) {
-      const query = 'query RecentClips { user(login:"titanielde") { clips(first:20,' +
+      const query = 'query RecentClips { user(login:"titanielde") { clips(first:100,' +
         (cursor ? 'after:'+JSON.stringify(cursor)+',' : '') +
         'criteria:{filter:'+filter+'}) { edges { cursor node { slug title createdAt durationSeconds thumbnailURL } } pageInfo { hasNextPage } } } }';
       const response = await fetch(endpoint,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',signal,
@@ -61,8 +61,9 @@
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),14500);
     try {
-      let clips=await getClips('LAST_MONTH',controller.signal);
-      if (clips.length<3) clips=clips.concat(await getClips('ALL_TIME',controller.signal));
+      // Fetch the largest pages first, then sort only after the full list arrives.
+      // Twitch's returned order is not chronological.
+      let clips=await getClips('ALL_TIME',controller.signal);
       clips=[...new Map(clips.map(c=>[c.slug,c])).values()].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at)).slice(0,3);
       if (clips.length) {
         const before=[...grid.querySelectorAll('a')].map(a=>a.href).join('|');
