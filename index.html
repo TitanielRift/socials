@@ -1,293 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Titaniel | Official Socials</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <style>
-        :root {
-            --accent-cyan: #00e0fe; 
-            --bg-fallback: #050b12;
-            --card-bg: rgba(0, 0, 0, 0.55);
-            --card-border: rgba(0, 224, 254, 0.15);
-            --text-main: #ffffff;
-            --text-secondary: #aaaaaa;
-            --card-hover-bg: rgba(0, 224, 254, 0.08);
-            --card-hover-border: rgba(0, 224, 254, 0.6);
-            --discord-color: #5865F2; 
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--bg-fallback);
-            background-image: url('background.png'); 
-            background-size: cover;
-            background-position: center bottom;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            color: var(--text-main);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between; 
-            min-height: 100vh;
-            margin: 0;
-            padding: 60px 20px 30px 20px;
-        }
-
-        .main-content {
-            width: 100%;
-            max-width: 420px;
-            text-align: center;
-            z-index: 1;
-        }
-
-        /* --- Profil-Bereich --- */
-        .profile-header {
-            margin-bottom: 50px;
-        }
-
-        .profile-logo {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin: 0 auto 25px auto;
-            display: block;
-            box-shadow: 0 0 30px rgba(0, 224, 254, 0.4);
-            border: 4px solid var(--accent-cyan);
-            transition: all 0.3s ease;
-        }
-
-        .profile-logo:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 40px rgba(0, 224, 254, 0.6);
-        }
-
-        h1 {
-            font-size: 2.6rem;
-            font-weight: 700;
-            margin: 0;
-            background: linear-gradient(to right, #fff 30%, var(--accent-cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
-            text-shadow: 0 0 20px rgba(0, 224, 254, 0.3);
-        }
-
-        .subtitle {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            margin-top: 8px;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            font-weight: 400;
-        }
-
-        /* --- Link-Karten --- */
-        .links-container {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-
-        .link-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            padding: 20px 25px;
-            text-decoration: none;
-            color: white;
-            border-radius: 20px;
-            font-weight: 600;
-            font-size: 1.15rem;
-            transition: all 0.25s ease;
-            border: 1px solid var(--card-border);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .link-card:hover {
-            transform: translateY(-4px);
-            background: var(--card-hover-bg);
-            border-color: var(--card-hover-border);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 224, 254, 0.2);
-        }
-
-        .link-card i {
-            font-size: 1.6rem;
-            margin-right: 20px;
-            width: 35px;
-            text-align: center;
-            transition: transform 0.2s ease;
-        }
-
-        .discord-btn i { color: var(--discord-color) !important; filter: none !important; }
-        .discord-btn:hover { border-color: var(--discord-color); box-shadow: 0 10px 25px rgba(0,0,0,0.5), 0 0 20px rgba(88, 101, 242, 0.3); }
-
-        .link-card:not(.discord-btn) i {
-            color: var(--accent-cyan);
-            filter: drop-shadow(0 0 6px rgba(0, 224, 254, 0.6));
-        }
-
-        .link-card:hover i {
-            transform: scale(1.1);
-        }
-
-        .link-card .arrow {
-            margin-left: auto;
-            margin-right: 0;
-            font-size: 1rem;
-            color: var(--text-secondary);
-            transition: all 0.2s ease;
-        }
-
-        .link-card:hover .arrow {
-            transform: translateX(6px);
-            color: white;
-        }
-
-        footer {
-            width: 100%;
-            text-align: center;
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            z-index: 1;
-            margin-top: 40px;
-        }
-
-        footer a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        footer a:hover {
-            color: var(--accent-cyan);
-        }
-
-        .modal {
-            display: none; 
-            position: fixed;
-            z-index: 10;
-            left: 0; top: 0; width: 100%; height: 100%;
-            background-color: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(10px);
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .modal.show {
-            display: flex;
-            opacity: 1;
-        }
-
-        .modal-content {
-            background-color: #0f172a;
-            color: #ddd;
-            padding: 40px;
-            border-radius: 20px;
-            max-width: 500px;
-            width: 90%;
-            border: 1px solid var(--card-border);
-            box-shadow: 0 0 40px rgba(0, 224, 254, 0.2);
-            position: relative;
-        }
-
-        .modal-content h2 {
-            margin-top: 0;
-            color: white;
-            border-bottom: 2px solid var(--accent-cyan);
-            padding-bottom: 10px;
-        }
-
-        .close-modal {
-            position: absolute;
-            top: 15px; right: 20px;
-            font-size: 2rem;
-            color: var(--text-secondary);
-            cursor: pointer;
-        }
-    </style>
-</head>
-<body>
-
-    <div class="main-content">
-        <div class="profile-header">
-            <img src="https://static.rankone.global/img/avatars/titanielrift-22U6v4IuWhLP6JRK5I36oh_full.jpg" alt="Titaniel Rift Logo" class="profile-logo">
-            <h1>Titaniel</h1>
-            <div class="subtitle">Streamer & Creator</div>
-        </div>
-
-        <div class="links-container">
-            <a href="https://twitch.tv/titanielDE" class="link-card" target="_blank">
-                <i class="fab fa-twitch"></i>
-                Twitch Live Stream
-                <i class="fas fa-chevron-right arrow"></i>
-            </a>
-
-            <a href="https://discord.gg/CmcgGACWww" class="link-card discord-btn" target="_blank">
-                <i class="fab fa-discord"></i>
-                Discord Community
-                <i class="fas fa-chevron-right arrow"></i>
-            </a>
-
-            <a href="https://tiktok.com/@titanielDE" class="link-card" target="_blank">
-                <i class="fab fa-tiktok"></i>
-                TikTok Clips
-                <i class="fas fa-chevron-right arrow"></i>
-            </a>
-
-            <a href="https://youtube.com/@titanielDE" class="link-card" target="_blank">
-                <i class="fab fa-youtube"></i>
-                YouTube VODs
-                <i class="fas fa-chevron-right arrow"></i>
-            </a>
-        </div>
-    </div>
-
-    <footer>
-        &copy; 2026 Titaniel | <a id="openImpressum">Impressum</a>
-    </footer>
-
-    <div id="impressumModal" class="modal">
-        <div class="modal-content">
-            <span class="close-modal" id="closeImpressum">&times;</span>
-            <h2>Impressum</h2>
-            <p><strong>Angaben gemäß § 5 DDG:</strong></p>
-            <p>
-                Daniel Herzog<br>
-                c/o Die Currywurst<br>
-Heidstraße 28 <br>
-
-                44649 Herne
-            </p>
-            <p><strong>Kontakt:</strong></p>
-            <p>E-Mail: titanielrift@gmail.com<br>
-Telefon: 02325 77776</p>
-        </div>
-    </div>
-
-    <script>
-        const modal = document.getElementById("impressumModal");
-        const openBtn = document.getElementById("openImpressum");
-        const closeBtn = document.getElementById("closeImpressum");
-
-        openBtn.onclick = () => modal.classList.add("show");
-        closeBtn.onclick = () => modal.classList.remove("show");
-        window.onclick = (event) => { if (event.target == modal) modal.classList.remove("show"); }
-    </script>
-
-</body>
-</html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Titaniel: entspannte Story- und Cozy-Games auf Twitch, Slow Start am Wochenende und eine Community ohne toxischen Quatsch."><meta property="og:title" content="Titaniel | Kaffee an. Spiel los."><meta property="og:description" content="Kaffee, Storygames und gute Leute. Willkommen bei Titaniel."><meta property="og:type" content="website"><title>Titaniel | Kaffee an. Spiel los.</title><link rel="icon" href="assets/titaniel.webp"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script><script defer src="clips.js"></script></head>
+<body id="oben"><a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="wrap bar">
+  <a class="brand" href="#oben" aria-label="Titaniel Startseite"><img src="assets/titaniel.webp" alt="" width="42" height="42"><span>TITANIEL<small>STREAMER & CREATOR</small></span></a>
+  <nav aria-label="Hauptnavigation"><a href="#streamplan">Streamplan</a><a href="#socials">Socials</a><a href="#ueber">Über mich</a></nav>
+  <a class="headlink" href="https://www.twitch.tv/titanielde">Twitch-Kanal</a>
+</header>
+<main id="inhalt">
+<section class="hero wrap" aria-labelledby="headline">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="index-icon" aria-hidden="true">Ti</span> Ü40-Gamer · Double Dad · Safe Space</p>
+    <h1 id="headline"><span class="headline-first">Kaffee an.</span><br><span>Spiel los.</span></h1>
+    <p class="intro">Kaffee, Storygames und gute Leute. Ich bin Daniel, und bei mir darf ein Sonntagmorgen auch mal unter Wasser anfangen.</p>
+    <div class="actions"><a class="button primary" href="https://www.twitch.tv/titanielde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h15v11l-4 4h-4l-3 3v-3H5z"/><path d="M11 8v5m5-5v5"/></svg>Auf Twitch schauen</a><a class="button secondary" href="#streamplan">Zum Streamplan</a></div>
+  </div>
+  <figure class="hero-art" aria-label="Titaniels Unterwasserwelt">
+    <img class="depth" src="assets/depth.webp" alt="" width="1760" height="982" fetchpriority="high">
+    <div class="art-caption"><span>DER WOCHENENDSTREAM</span><strong>Slow Start</strong><small>Samstag & Sonntag · morgens auf Twitch</small></div>
+  </figure>
+</section>
+<section class="wrap schedule" id="streamplan" aria-labelledby="plan">
+  <div class="section-top"><div><p class="eyebrow orange">Termine</p><h2 id="plan">So läuft das Wochenende.</h2></div><a class="under" href="https://www.twitch.tv/titanielde/schedule">Aktueller Twitch-Zeitplan</a></div>
+  <div class="schedule-list">
+    <article><div class="time">07:30 <small>ca. · MEZ/MESZ</small></div><div><h3>Slow Start Saturday / Sunday</h3><p>Samstag & Sonntag: Story- und Cozy-Games zum Kaffee.</p></div><strong class="pill cyan" id="next-slot">Sa. & So. morgens</strong></article>
+    <article><div class="time">21:00 <small>ca. · MEZ/MESZ</small></div><div><h3>Prime Time Gaming</h3><p>Freitag & Samstag: mögliche Abendstreams, wenn’s passt.</p></div><strong class="pill">Spontan</strong></article>
+  </div>
+  <p class="note">Das sind Richtzeiten, keine Live-Anzeige. Änderungen stehen im Twitch-Zeitplan oder auf Discord.</p>
+</section>
+<section class="wrap featured" id="clip" aria-labelledby="featured-title">
+<div class="section-top"><div><p class="eyebrow orange">Twitch-Clips</p><h2 id="featured-title">Zum Reinschauen.</h2></div><a class="under" href="https://www.twitch.tv/titanielde/clips">Alle Clips auf Twitch</a></div>
+<div class="clip-grid" id="clip-grid"><a class="clip-card" href="https://www.twitch.tv/titanielde/clip/SmilingShortCockroachFunRun-AVo9v6eEiacn3fGy">
+    <div class="clip-image"><img src="assets/ripchen.webp" width="640" height="360" alt="" loading="lazy"><span class="clip-play" aria-hidden="true">▶</span></div>
+    <div class="clip-copy"><p class="eyebrow">05.12.2026 · 30 Sek.</p><h3>und wieder RIP’chen</h3><span class="under">Auf Twitch ansehen</span></div></a><a class="clip-card" href="https://www.twitch.tv/titanielde/clip/BelovedBlushingParrotPogChamp-F03OJMZDbj-BTGH-">
+    <div class="clip-image"><img src="assets/clip-start-1.webp" width="640" height="360" alt="" loading="lazy"><span class="clip-play" aria-hidden="true">▶</span></div>
+    <div class="clip-copy"><p class="eyebrow">07.11.2026 · 30 Sek.</p><h3>nüchtern am morgen xD</h3><span class="under">Auf Twitch ansehen</span></div></a><a class="clip-card" href="https://www.twitch.tv/titanielde/clip/EsteemedCheerfulVanillaMoreCowbell-VkfnR7SMLY6w5jd7">
+    <div class="clip-image"><img src="assets/clip-start-2.webp" width="640" height="360" alt="" loading="lazy"><span class="clip-play" aria-hidden="true">▶</span></div>
+    <div class="clip-copy"><p class="eyebrow">01.11.2026 · 30 Sek.</p><h3>immer alles schwanger machen xD</h3><span class="under">Auf Twitch ansehen</span></div></a></div>
+<p class="note" id="clip-status" aria-live="polite">Letzter gespeicherter Stand vom 18.12.2026.</p>
+</section>
+<section class="social-wrap" id="socials" aria-labelledby="links">
+  <div class="wrap"><div class="section-top"><div><p class="eyebrow orange">Weitere Kanäle</p><h2 id="links">Auch abseits vom Stream.</h2></div></div>
+  <div class="platforms">
+    <a class="platform" href="https://discord.gg/CmcgGACWww"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5.5 6.5c4.5-2 8.5-2 13 0 2 3.5 2.5 6.5 1.5 10l-4 1.5-1.1-2m-5.8 0L8 18l-4-1.5c-1-3.5-.5-6.5 1.5-10M8 15c2.6 1.3 5.4 1.3 8 0"/><circle cx="9" cy="11.5" r=".7"/><circle cx="15" cy="11.5" r=".7"/></svg></span><strong>Discord</strong><span>Quatschen, mitspielen und mitkriegen, wann’s losgeht.</span><b>Zum Discord</b></a>
+    <a class="platform" href="https://www.tiktok.com/@titanielde"><span class="icon pink" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4v11.2a4 4 0 1 1-4-4M14 4c.5 3.3 2.4 5 5.8 5.2"/></svg></span><strong>TikTok</strong><span>Die kurzen Momente für zwischendurch.</span><b>Clips ansehen</b></a>
+    <a class="platform" href="https://www.youtube.com/@titanielDE"><span class="icon warm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span><strong>YouTube</strong><span>Aufzeichnungen zum Nachholen und Weiterschauen.</span><b>Zu YouTube</b></a>
+  </div></div>
+</section>
+<section class="wrap about" id="ueber" aria-labelledby="daniel">
+  <img src="assets/titaniel.webp" alt="Titaniels Ti-Logo" width="128" height="128" loading="lazy">
+  <div><p class="eyebrow orange">Hinterm Stream</p><h2 id="daniel">Moin, ich bin Daniel.</h2><p>Ü40, Double Dad und Kind der 80er. Ich mag Games, in denen man was entdecken kann, und Chats, in denen man auch einfach mal mitlesen darf. Kein Leistungsdruck, kein toxischer Quatsch. Mach’s dir bequem.</p></div>
+</section>
+</main>
+<footer class="wrap footer"><span>© 2026 Titaniel</span><div><a href="impressum.html">Impressum</a><a href="#oben">Nach oben</a></div></footer>
+</body></html>
