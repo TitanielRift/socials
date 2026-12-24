@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="de">
-<head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Titaniel: entspannte Story- und Cozy-Games auf Twitch, Slow Start am Wochenende und eine Community ohne toxischen Quatsch."><meta property="og:title" content="Titaniel | Kaffee an. Spiel los."><meta property="og:description" content="Kaffee, Storygames und gute Leute. Willkommen bei Titaniel."><meta property="og:type" content="website"><meta property="og:url" content="https://www.titaniel.de/"><meta property="og:image" content="https://www.titaniel.de/assets/titaniel-portraet.jpg"><meta property="og:image:width" content="1500"><meta property="og:image:height" content="1000"><meta property="og:image:alt" content="Daniel, Streamer hinter Titaniel"><meta name="twitter:card" content="summary_large_image"><title>Titaniel | Kaffee an. Spiel los.</title><link rel="icon" href="assets/titaniel.webp"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script><style>
+<head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://decapi.me; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="description" content="Titaniel: entspannte Story- und Cozy-Games auf Twitch, Slow Start am Wochenende und eine Community ohne toxischen Quatsch."><meta property="og:title" content="Titaniel | Kaffee an. Spiel los."><meta property="og:description" content="Kaffee, Storygames und gute Leute. Willkommen bei Titaniel."><meta property="og:type" content="website"><meta property="og:url" content="https://www.titaniel.de/"><meta property="og:image" content="https://www.titaniel.de/assets/titaniel-portraet.jpg"><meta property="og:image:width" content="1500"><meta property="og:image:height" content="1000"><meta property="og:image:alt" content="Daniel, Streamer hinter Titaniel"><meta name="twitter:card" content="summary_large_image"><title>Titaniel | Kaffee an. Spiel los.</title><link rel="icon" href="assets/titaniel.webp"><link rel="stylesheet" href="style.css"><script defer src="site.js"></script><style>
 .lumo-section{margin-block:0 clamp(2.4rem,5vw,4.6rem);scroll-margin-top:6rem}
 .lumo-card{display:grid;grid-template-columns:minmax(0, .76fr) minmax(0,1.3fr);min-width:0;gap:clamp(1.25rem,4vw,3.8rem);align-items:center;padding:clamp(1.35rem,4.25vw,4rem);border:1px solid #2d4b59;border-radius:22px;background:linear-gradient(125deg,#102c39,#0a1c27 67%);overflow:hidden}
 .lumo-art{display:grid;place-items:center;min-width:0;margin:0;background:radial-gradient(ellipse at 50% 62%,#215668 0%,#153d51 24%,transparent 67%)}
@@ -23,12 +23,13 @@
 .ferien .pill{color:#ffd2b6;background:#493027}
 .ferien p{color:var(--fg)}
 @media(max-width:780px){.schedule-list:has(.ferien) article{grid-template-columns:1fr auto;padding:15px;gap:12px}.schedule-list:has(.ferien) article>div:nth-child(2){grid-column:1/-1;grid-row:2}.schedule-list:has(.ferien) .pill{grid-column:2;grid-row:1;align-self:start}}
-</style></head>
-<body id="oben"><a class="skip" href="#inhalt">Zum Inhalt</a>
+</style><link rel="stylesheet" href="ocean.css"><script defer src="ocean.js"></script></head>
+<body id="oben">
+<div class="sea" aria-hidden="true"><div class="reef"></div><div class="rays"></div><canvas id="water"></canvas></div><a class="skip" href="#inhalt">Zum Inhalt</a>
 <header class="wrap bar">
   <a class="brand" href="#oben" aria-label="Titaniel Startseite"><img src="assets/titaniel.webp" alt="" width="42" height="42"><span>TITANIEL<small>STREAMER & CREATOR</small></span></a>
   <nav aria-label="Hauptnavigation"><a href="#streamplan">Streamplan</a><a href="#socials">Socials</a><a href="#ueber">Über mich</a><a href="#lumo">Lumo</a></nav>
-  <a class="headlink" href="https://www.twitch.tv/titanielde">Twitch-Kanal</a>
+  <div class="tools"><button id="still" title="Animationen pausieren" aria-label="Animationen pausieren">Ⅱ</button><a class="headlink" href="https://www.twitch.tv/titanielde">Twitch-Kanal ↗︎</a></div>
 </header>
 <main id="inhalt">
 <section class="hero wrap" aria-labelledby="headline">
@@ -36,13 +37,15 @@
     <p class="eyebrow"><span class="index-icon" aria-hidden="true">Ti</span> Ü40-Gamer · Double Dad · Safe Space</p>
     <h1 id="headline"><span class="headline-first">Kaffee an.</span><br><span>Spiel los.</span></h1>
     <p class="intro">Kaffee, Storygames und gute Leute. Bei mir darf ein Sonntagmorgen auch mal unter Wasser anfangen.</p>
-    <div class="actions"><a class="button primary" href="https://www.twitch.tv/titanielde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h15v11l-4 4h-4l-3 3v-3H5z"/><path d="M11 8v5m5-5v5"/></svg>Auf Twitch schauen</a><a class="button secondary" href="#streamplan">Zum Streamplan</a></div>
+    <div class="actions"><a class="button primary" href="https://www.twitch.tv/titanielde"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h15v11l-4 4h-4l-3 3v-3H5z"/><path d="M11 8v5m5-5v5"/></svg>Auf Twitch schauen</a><a class="button secondary" href="#trailer" data-play><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3l15 9-15 9z"/></svg>Kanaltrailer</a></div>
+    <div class="timebox"><a href="#streamplan" id="when"><span id="status">Zum Streamplan</span></a><button id="sync">Live-Status prüfen</button></div>
+    <dialog id="consent" aria-labelledby="checktitle"><form method="dialog"><h3 id="checktitle">Ist Titaniel live?</h3><p>Für den Live-Status fragt dein Browser DecAPI nach dem Twitch-Kanal titanielde. Dabei sieht der Dienst deine IP-Adresse. Die Anzeige aktualisiert sich alle zwei Minuten, solange die Seite geöffnet ist. Du kannst sie jederzeit stoppen.</p><div class="actions"><button class="button primary" value="yes">Status abrufen</button><button class="button secondary" value="no">Abbrechen</button></div></form></dialog>
   </div>
   <div class="hero-profile">
-  <figure class="hero-art">
-    <img class="depth" src="assets/titaniel-portraet.jpg" alt="Daniel alias Titaniel mit Kopfhörern im Streaming-Studio" width="1500" height="1000" fetchpriority="high">
+  <div class="photo"><figure class="hero-art">
+    <img class="depth" src="assets/titaniel-portraet.jpg" alt="KI-generiertes Porträt von Daniel alias Titaniel im Streaming-Studio" width="1536" height="1024" fetchpriority="high">
     <div class="art-caption"><span>DER WOCHENENDSTREAM</span><strong>Slow Start</strong><small>Samstag & Sonntag · morgens auf Twitch</small></div>
-  </figure>
+  </figure><button class="owl mini" aria-label="Lumo einen Kaffee spendieren" title="Kaffee für Lumo"><canvas width="840" height="840"></canvas><i></i><span class="speech" role="status"></span><span class="coffee"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6Zm14 1h2a3 3 0 0 1 0 6h-2M7 6c2-1-2-2 0-4m6 4c2-1-2-2 0-4"/></svg></span></button></div>
     <section class="hero-bio" id="ueber" aria-labelledby="daniel">
       <h2 id="daniel">Moin, ich bin Daniel.</h2><p>Ü40, Double Dad und Kind der 80er. Ich mag Games, in denen man was entdecken kann, und Chats, in denen man auch einfach mal mitlesen darf. Kein Leistungsdruck, kein toxischer Quatsch. Mach’s dir bequem.</p>
     </section>
@@ -59,6 +62,10 @@
   </div>
   <p class="note">Das sind Richtzeiten, keine Live-Anzeige. Änderungen stehen im Twitch-Zeitplan oder auf Discord.</p>
 </section>
+<section class="wrap trailer" id="trailer" aria-label="Kanaltrailer">
+<button data-play class="poster" aria-label="Kanaltrailer abspielen"><img loading="lazy" src="assets/trailer.webp" width="1200" height="675" alt=""><span class="play">▶</span><span class="duration">Kanaltrailer · 1 Min.</span></button>
+</section>
+<dialog id="cinema" aria-label="Titaniel Kanaltrailer"><button aria-label="Trailer schließen" class="close">×</button><video controls playsinline preload="none" poster="assets/trailer.webp"></video><span id="loading" role="status"></span><a hidden download="Titaniel-Kanaltrailer.mp4">Trailer herunterladen</a></dialog>
 <section class="wrap featured" id="clip" aria-labelledby="featured-title">
 <div class="section-top"><div><p class="eyebrow orange">Twitch-Clips</p><h2 id="featured-title">Zum Reinschauen.</h2></div><a class="under" href="https://www.twitch.tv/titanielde/clips">Alle Clips auf Twitch</a></div>
 <div class="clip-grid" id="clip-grid"><a class="clip-card" href="https://www.twitch.tv/titanielde/clip/SmilingShortCockroachFunRun-AVo9v6eEiacn3fGy">
@@ -80,7 +87,7 @@
 </section>
 <section class="wrap lumo-section" id="lumo" aria-labelledby="lumo-title">
   <div class="lumo-card">
-    <figure class="lumo-art"><img src="assets/lumo-titaniel.webp" alt="Lumo, die blau-türkise Eule mit goldenen Augen und einer kleinen Laterne" width="536" height="580" loading="lazy" decoding="async"></figure>
+    <figure class="lumo-art"><button class="owl big" aria-label="Lumo einen Kaffee spendieren" title="Kaffee für Lumo"><canvas width="840" height="840"></canvas><i></i><span class="speech" role="status"></span><span class="coffee"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6Zm14 1h2a3 3 0 0 1 0 6h-2M7 6c2-1-2-2 0-4m6 4c2-1-2-2 0-4"/></svg></span></button></figure>
     <div>
       <p class="eyebrow orange">Das Maskottchen von Titaniel</p>
       <h2 id="lumo-title">Moin, ich bin Lumo.</h2>
